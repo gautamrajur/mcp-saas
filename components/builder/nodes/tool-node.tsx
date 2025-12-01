@@ -1,0 +1,25 @@
+"use client";
+
+import { Handle, Position, NodeProps } from "reactflow";
+import { Card } from "@/components/ui/card";
+import { Wrench } from "lucide-react";
+
+export function ToolNode({ data, selected }: NodeProps) {
+  return (
+    <Card className={`min-w-[200px] ${selected ? "ring-2 ring-primary" : ""}`}>
+      <div className="flex items-center gap-2 p-3 border-b">
+        <Wrench className="h-4 w-4 text-primary" />
+        <div className="flex-1">
+          <div className="font-semibold text-sm">{data.name || "Tool"}</div>
+          <div className="text-xs text-muted-foreground">Tool</div>
+        </div>
+      </div>
+      <div className="p-2">
+        <p className="text-xs text-muted-foreground">{data.description || "No description"}</p>
+      </div>
+      <Handle type="target" position={Position.Top} />
+      <Handle type="source" position={Position.Bottom} />
+    </Card>
+  );
+}
+
